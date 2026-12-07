@@ -9,6 +9,7 @@ export class ItemUpdaterFactory {
   private static readonly AGED_BRIE = 'Aged Brie';
   private static readonly SULFURAS = 'Sulfuras, Hand of Ragnaros';
   private static readonly BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert';
+  private static readonly CONJURED_PREFIX = 'Conjured';
 
   private updatersByName: Map<string, ItemUpdater> = new Map();
 
@@ -20,6 +21,12 @@ export class ItemUpdaterFactory {
 
   updaterFor(item: Item): ItemUpdater {
     const updater = this.updatersByName.get(item.name);
-    return updater ?? new DegradingItemUpdater(1);
+    if (updater) {
+      return updater;
+    }
+    if (item.name.startsWith(ItemUpdaterFactory.CONJURED_PREFIX)) {
+      return new DegradingItemUpdater(2);
+    }
+    return new DegradingItemUpdater(1);
   }
 }
