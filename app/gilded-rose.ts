@@ -8,12 +8,22 @@ export class GildedRose {
   private updaterFactory = new ItemUpdaterFactory();
 
   constructor(items = [] as Array<Item>) {
+    if (items == null) {
+      throw new Error('items');
+    }
     this.items = items;
   }
 
   updateQuality() {
     for (let i = 0; i < this.items.length; i++) {
-      this.updaterFactory.updaterFor(this.items[i]).update(this.items[i]);
+      const item = this.items[i];
+      if (item == null) {
+        throw new Error('item');
+      }
+      if (item.name == null) {
+        throw new Error('item name');
+      }
+      this.updaterFactory.updaterFor(item).update(item);
     }
     return this.items;
   }

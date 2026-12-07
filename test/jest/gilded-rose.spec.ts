@@ -143,4 +143,18 @@ describe('Gilded Rose', () => {
     app.updateQuality();
     expect(true).toBe(true);
   });
+
+  it('null inventory is rejected at construction', () => {
+    expect(() => new GildedRose(null as any)).toThrow();
+  });
+
+  it('null item is rejected', () => {
+    const app = new GildedRose([null as any]);
+    expect(() => app.updateQuality()).toThrow();
+  });
+
+  it('item without name is rejected', () => {
+    const app = new GildedRose([new Item(null as any, 5, 10)]);
+    expect(() => app.updateQuality()).toThrow();
+  });
 });
